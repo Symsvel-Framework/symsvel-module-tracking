@@ -24,8 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Symsvel-Framework/symsvel-module-settings
-          # Settings PR #6 (green); return to dev once the dependency is merged.
-          ref: d6d978cd6b3b1606e39dfd45397eacdb49a8da9a
+          ref: dev
           path: settings
       - uses: actions/setup-node@v4
         with:
