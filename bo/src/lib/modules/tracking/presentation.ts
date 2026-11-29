@@ -79,7 +79,7 @@ const copy = {
 };
 export type TrackingCopy = typeof copy.fr;
 export function trackingCopy(locale: string | null): TrackingCopy {
-  const source = locale?.toLowerCase().startsWith('en') ? copy.en : copy.fr;
+  const source = locale?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? copy.fr : copy.en;
   return Object.fromEntries(Object.entries(source).map(([key, value]) =>
     [key, generatedTranslation(locale, 'bo.tracking.' + key) ?? value])) as TrackingCopy;
 }
@@ -113,7 +113,7 @@ const presetCopy = {
 
 /** Editable suggestions only; selecting a provider never creates or activates a tracker. */
 export function trackerPreset(provider: string, locale: string | null, scopes: TrackerScope[] = []): TrackerInput {
-  const source = locale?.toLowerCase().startsWith('en') ? presetCopy.en : presetCopy.fr;
+  const source = locale?.trim().toLowerCase().replace(/_/g, '-').split('-')[0] === 'fr' ? presetCopy.fr : presetCopy.en;
   const label = (key: keyof typeof presetCopy.fr) => generatedTranslation(locale, 'bo.tracking.' + key) ?? source[key];
   const draft = { ...trackerInput(), provider, scopes: [...scopes] };
   if (provider === 'google-analytics') return { ...draft, name: label('gaName'), purpose: label('gaPurpose'), description: label('gaDescription'), privacy_url: 'https://policies.google.com/privacy' };

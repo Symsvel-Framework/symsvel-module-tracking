@@ -35,7 +35,7 @@
   let formError = $state('');
   let notice = $state('');
 
-  const locale = $derived($uiLanguage ?? (typeof navigator === 'undefined' ? 'fr' : navigator.language));
+  const locale = $derived($uiLanguage ?? (typeof navigator === 'undefined' ? 'en' : navigator.language));
   const t = $derived(trackingCopy(locale));
   const filtered = $derived(filterTrackers(rows, search, sortKey, sortOrder === 'desc', locale));
   const visible = $derived(filtered.slice((page - 1) * limit, page * limit));

@@ -107,3 +107,7 @@ Le CT navigateur de la page `/privacy` vérifie désormais le formulaire GDPR in
 ## Intégration dans Settings (29/11/2026)
 
 Tracking exporte un `settingsPanel` découvert par Settings à l’assemblage. Le composant de la route `/tracking` accepte `embedded` : dans Settings il ne remplace pas le titre de page et ne duplique pas le titre de l’accordéon. La logique CRUD, les ACL `tracking:list` et `tracking:manage`, les révisions, le consentement et les loaders ne changent pas. L’accès via Settings nécessite également `settings:list` ; l’ancienne URL reste utilisable directement selon les ACL Tracking. Aucune dépendance inverse de Settings vers Tracking. La CI assemble Settings depuis dev (PR Settings #6 intégrée). Vérifier dans le BO réel les états autorisé, lecture seule et refusé.
+
+## English interface fallback (2026-11-29)
+
+Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides retain their priority. Existing stored catalog and project values are not translated or overwritten. No API contract changes. Local CT is required.
