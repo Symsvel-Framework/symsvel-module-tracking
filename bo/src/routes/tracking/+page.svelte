@@ -16,6 +16,7 @@
   import { uiLanguage } from '../../../../api/locales';
   import { trackerInput, trackerPreset, trackingCopy, filterTrackers, type TrackerInput, type BoTracker, type BoTrackingResponse } from '../../presentation';
 
+  let { embedded = false }: { embedded?: boolean } = $props();
   const brandName = getProjectBrand();
   let rows = $state<BoTracker[]>([]);
   let providers = $state<Record<string, string>>({});
@@ -134,10 +135,10 @@
   }
 </script>
 
-<svelte:head><title>{t.title} | {$brandName} BO</title></svelte:head>
-<div class="tracking-page">
+<svelte:head>{#if !embedded}<title>{t.title} | {$brandName} BO</title>{/if}</svelte:head>
+<div class="tracking-page" class:embedded>
   <header class="page-heading">
-    <div><h1>{t.title}</h1><p>{t.intro}</p></div>
+    <div>{#if !embedded}<h1>{t.title}</h1>{/if}<p>{t.intro}</p></div>
     <div class="actions">
       <Button variant="secondary" onclick={load} disabled={loading || saving}>{t.refresh}</Button>
       {#if canManage}<Button onclick={() => open()} disabled={loading || saving || Object.keys(providers).length === 0}>{t.create}</Button>{/if}
@@ -186,6 +187,8 @@
 
 <style>
   .tracking-page { max-width: 1200px; margin: auto; display: grid; gap: 20px; color: var(--bo-text); }
+  .tracking-page.embedded { max-width: none; padding: 16px 0; gap: 12px; }
+  .embedded .panel { padding: 0; border: 0; border-radius: 0; }
   .page-heading, .actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
   .page-heading h1 { margin: 0; }
   .page-heading p, small { color: var(--bo-muted); }

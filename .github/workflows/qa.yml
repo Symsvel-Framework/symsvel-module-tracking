@@ -21,6 +21,11 @@ jobs:
           ref: dev
           path: assembled-bo
           token: ${{ github.token }}
+      - uses: actions/checkout@v4
+        with:
+          repository: Symsvel-Framework/symsvel-module-settings
+          ref: dev
+          path: settings
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -32,6 +37,16 @@ jobs:
           cp bo/src/lib/modules/tracking/*.ts assembled-bo/src/lib/modules/tracking/
           cp bo/src/routes/tracking/+page.svelte assembled-bo/src/lib/modules/tracking/routes/tracking/+page.svelte
           cp bo/tests/presentation.test.ts assembled-bo/src/lib/modules/tracking/presentation.test.ts
+          mkdir -p assembled-bo/src/lib/modules/settings/routes/settings assembled-bo/src/routes/settings
+          cp settings/bo/src/lib/modules/settings/*.ts assembled-bo/src/lib/modules/settings/
+          cp settings/bo/src/routes/settings/+page.svelte assembled-bo/src/lib/modules/settings/routes/settings/+page.svelte
+          cat > assembled-bo/src/routes/settings/+page.svelte <<'ROUTE'
+          <script lang="ts">
+            import ModulePage from '#lib/modules/settings/routes/settings/+page.svelte';
+          </script>
+          <ModulePage />
+          ROUTE
+          cp bo/tests/tracking-settings.e2e.ts assembled-bo/src/routes/
           mkdir -p assembled-bo/src/lib/translations/tracking
           cp bo/src/lib/translations/*.ts assembled-bo/src/lib/translations/tracking/
           cat > assembled-bo/src/routes/tracking/+page.svelte <<'ROUTE'
@@ -50,6 +65,7 @@ jobs:
           npm run build
           npx playwright install --with-deps chromium
           npm run test:unit -- --run
+          npx playwright test src/routes/tracking-settings.e2e.ts
   browser-client:
     runs-on: ubuntu-24.04
     env:
