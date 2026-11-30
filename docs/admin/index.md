@@ -19,3 +19,7 @@ Meta Pixel : désactiver côté fournisseur le matching avancé automatique et l
 ## Routes autorisées
 
 Par défaut Front `/` uniquement, App aucune. `PUBLIC_TRACKING_ROUTES` dans chaque interface contient les routes publiques statiques auditées, séparées par virgules ; une valeur vide désactive le suivi. Reconstruire le Svelte après modification. Les pages sensibles natives, y compris `/privacy` et `/cookies`, ainsi que paramètres d'URL et fragments, sont exclus. Le BO n'embarque jamais de SDK. Contrôler les appels réseau et cookies du fournisseur réel au CT ; les tests automatisés simulent les SDK.
+
+Les callbacks d'authentification externe, notamment `/google-login/callback` et `/facebook-login/callback`, ne doivent jamais figurer dans `PUBLIC_TRACKING_ROUTES`. Les segments `google-login`, `facebook-login` et `callback` sont interdits, même après nettoyage de l'URL ; une liste contenant une telle route est refusée.
+
+**EN:** Never include external authentication callbacks in `PUBLIC_TRACKING_ROUTES`. Both scopes reject the entire allowlist if any route contains a `google-login`, `facebook-login` or `callback` segment, regardless of case, even after OAuth query parameters are removed. Check real network activity during local CT.

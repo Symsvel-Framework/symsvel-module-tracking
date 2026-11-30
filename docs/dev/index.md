@@ -111,3 +111,11 @@ Tracking exporte un `settingsPanel` découvert par Settings à l’assemblage. L
 ## English interface fallback (2026-11-29)
 
 Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides retain their priority. Existing stored catalog and project values are not translated or overwritten. No API contract changes. Local CT is required.
+
+## Isolation des callbacks d'authentification externe
+
+La liste de segments interdits de TrackingRoutes inclut google-login, facebook-login et callback (sans distinction de casse), dans les deux scopes. Une configuration PUBLIC_TRACKING_ROUTES contenant ces segments est rejetée intégralement, même si le callback ne contient plus de code/state dans son URL. Le garde reste indépendant des deux fournisseurs et ne nécessite aucune dépendance vers leurs modules. L'exclusion du runtime par le layout App constitue une protection complémentaire. Tests Vitest des deux scopes, y compris les routes Facebook et les variantes de casse, avec et sans paramètres OAuth ; qualification intégrée avec les deux fournisseurs encore requise.
+
+### External authentication route isolation (EN)
+
+App and Front reject `google-login`, `facebook-login` and `callback` path segments case-insensitively in `PUBLIC_TRACKING_ROUTES`, including after OAuth URL cleanup. The entire invalid allowlist is rejected. No dependency on either provider is introduced. App's native callback classification excludes the privacy runtime; GDPR's existing document navigation guard retires a document after any SDK execution. Vitest verifies both scopes and both providers. Assembled OAuth and real SDK crash tests remain required.
