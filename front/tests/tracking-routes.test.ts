@@ -17,10 +17,11 @@ describe('public tracking route gate', () => {
   });
   it('never authorizes external authentication callbacks, even after URL cleanup', () => {
     for (const scope of ['app', 'front'] as const) {
-      for (const route of ['/google-login/callback', '/GOOGLE-LOGIN/CALLBACK', '/google-login', '/oauth/callback', '/callback']) {
+      for (const route of ['/google-login/callback', '/GOOGLE-LOGIN/CALLBACK', '/google-login', '/facebook-login/callback', '/FACEBOOK-LOGIN/CALLBACK', '/facebook-login', '/FACEBOOK-LOGIN', '/facebook-login/private', '/oauth/callback', '/callback']) {
         expect(() => new TrackingRoutes(scope, '/about,' + route)).toThrow();
         const gate = new TrackingRoutes(scope, '/about');
         expect(gate.allows(route, new URL('https://example.test' + route))).toBe(false);
+        expect(gate.allows(route, new URL('https://example.test' + route + '?code=fixture&state=fixture'))).toBe(false);
       }
     }
   });

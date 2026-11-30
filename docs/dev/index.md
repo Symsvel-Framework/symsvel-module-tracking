@@ -114,4 +114,8 @@ Native French and English copy follows the requested normalized language, with E
 
 ## Isolation des callbacks d'authentification externe
 
-La liste de segments interdits de TrackingRoutes inclut google-login et callback (sans distinction de casse), dans les deux scopes. Une configuration PUBLIC_TRACKING_ROUTES contenant ces segments est rejetée intégralement, même si le callback ne contient plus de code/state dans son URL. Le garde reste indépendant de Google Login et ne nécessite aucune dépendance vers ce module. L'exclusion du runtime par le layout App constitue une protection complémentaire. Tests Vitest des deux scopes ; qualification intégrée avec Google Login encore requise.
+La liste de segments interdits de TrackingRoutes inclut google-login, facebook-login et callback (sans distinction de casse), dans les deux scopes. Une configuration PUBLIC_TRACKING_ROUTES contenant ces segments est rejetée intégralement, même si le callback ne contient plus de code/state dans son URL. Le garde reste indépendant des deux fournisseurs et ne nécessite aucune dépendance vers leurs modules. L'exclusion du runtime par le layout App constitue une protection complémentaire. Tests Vitest des deux scopes, y compris les routes Facebook et les variantes de casse, avec et sans paramètres OAuth ; qualification intégrée avec les deux fournisseurs encore requise.
+
+### External authentication route isolation (EN)
+
+App and Front reject `google-login`, `facebook-login` and `callback` path segments case-insensitively in `PUBLIC_TRACKING_ROUTES`, including after OAuth URL cleanup. The entire invalid allowlist is rejected. No dependency on either provider is introduced. App's native callback classification excludes the privacy runtime; GDPR's existing document navigation guard retires a document after any SDK execution. Vitest verifies both scopes and both providers. Assembled OAuth and real SDK crash tests remain required.
