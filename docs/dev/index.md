@@ -111,3 +111,7 @@ Tracking exporte un `settingsPanel` découvert par Settings à l’assemblage. L
 ## English interface fallback (2026-11-29)
 
 Native French and English copy follows the requested normalized language, with English for unsupported locales. Module-owned dictionary keys and generated project overrides retain their priority. Existing stored catalog and project values are not translated or overwritten. No API contract changes. Local CT is required.
+
+## Isolation des callbacks d'authentification externe
+
+La liste de segments interdits de TrackingRoutes inclut google-login et callback (sans distinction de casse), dans les deux scopes. Une configuration PUBLIC_TRACKING_ROUTES contenant ces segments est rejetée intégralement, même si le callback ne contient plus de code/state dans son URL. Le garde reste indépendant de Google Login et ne nécessite aucune dépendance vers ce module. L'exclusion du runtime par le layout App constitue une protection complémentaire. Tests Vitest des deux scopes ; qualification intégrée avec Google Login encore requise.

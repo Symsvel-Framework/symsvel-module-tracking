@@ -15,6 +15,15 @@ describe('public tracking route gate', () => {
     }
     expect(gate.allows('/products/[id]', new URL('https://app.example.test/products/42'))).toBe(false);
   });
+  it('never authorizes external authentication callbacks, even after URL cleanup', () => {
+    for (const scope of ['app', 'front'] as const) {
+      for (const route of ['/google-login/callback', '/GOOGLE-LOGIN/CALLBACK', '/google-login', '/oauth/callback', '/callback']) {
+        expect(() => new TrackingRoutes(scope, '/about,' + route)).toThrow();
+        const gate = new TrackingRoutes(scope, '/about');
+        expect(gate.allows(route, new URL('https://example.test' + route))).toBe(false);
+      }
+    }
+  });
   it('rejects known private and authentication routes and invalid syntax', () => {
     for (const route of ['/login','/dashboard','/account/orders','/reset-password','/products/[id]','//other.example.test','/about?x=1','/profile/edit','/privacy','/cookies','/privacy/requests']) {
       expect(() => new TrackingRoutes('front', route)).toThrow();
