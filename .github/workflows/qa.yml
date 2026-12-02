@@ -51,6 +51,10 @@ jobs:
           cp bo/tests/presentation.test.ts assembled-bo/src/lib/modules/tracking/presentation.test.ts
           mkdir -p assembled-bo/src/lib/modules/settings/routes/settings assembled-bo/src/routes/settings
           cp settings/bo/src/lib/modules/settings/*.ts assembled-bo/src/lib/modules/settings/
+          # Match Settings' own QA: module dictionaries and test-only metadata.
+          mkdir -p assembled-bo/src/lib/translations/settings assembled-bo/src/lib/translations/qa-settings
+          cp settings/bo/src/lib/translations/*.ts assembled-bo/src/lib/translations/settings/
+          cp settings/bo/tests/fixtures/metadata-translations/*.ts assembled-bo/src/lib/translations/qa-settings/
           cp settings/bo/src/routes/settings/+page.svelte assembled-bo/src/lib/modules/settings/routes/settings/+page.svelte
           cat > assembled-bo/src/routes/settings/+page.svelte <<'ROUTE'
           <script lang="ts">
@@ -92,12 +96,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Symsvel-Framework/symsvel-${{ matrix.scope }}
-          ref: dev
+          # Exact host revisions until the coordinated maintenance branches reach dev.
+          ref: ${{ matrix.scope == 'front' && 'e9c2bb3d0a5843f26ca320ae667b46e983a1d297' || '5a17e95a9330e05895391fab533090c080fdd8b6' }}
           path: assembled
       - uses: actions/checkout@v4
         with:
           repository: Symsvel-Framework/symsvel-module-gdpr
-          ref: dev
+          # Test the corresponding consent transport in the same qualification.
+          ref: b0ec2c7c799f397e158cca47a0a0ce5076c6903a
           path: gdpr
       - uses: actions/setup-node@v4
         with:

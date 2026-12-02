@@ -1,3 +1,4 @@
+import { observeMaintenance } from '../../api/maintenance';
 import { isCredential, type ConsentPermit, type Scope } from '../gdpr/consent-client';
 
 export type AuthorizedTracker = {
@@ -46,8 +47,9 @@ export class AuthorizedTrackingApi {
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', Authorization: 'Bearer ' + permit.credential },
       body: JSON.stringify({ version: permit.version }), signal: requestSignal,
     });
+    const payload: unknown = await response.json().catch(() => undefined);
+    observeMaintenance(response, payload);
     if (!response.ok) throw new Error('Tracking authorization unavailable.');
-    const payload: unknown = await response.json();
     if (!object(payload) || !object(payload.data)) throw new Error('Invalid tracking response.');
     const data = payload.data;
     if (data.version !== permit.version || typeof data.expires_at !== 'string'

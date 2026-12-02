@@ -1,3 +1,5 @@
+import { get } from 'svelte/store';
+import { maintenanceState } from '../../api/maintenance';
 import { describe, expect, it, vi } from 'vitest';
 import { AuthorizedTrackingApi } from './authorized-tracking';
 import type { ConsentPermit } from '../gdpr/consent-client';
@@ -10,6 +12,25 @@ const data = { version: permit.version, expires_at: expires, trackers: [tracker]
 function reply(value: unknown): Response { return new Response(JSON.stringify({ data: value })); }
 
 describe('authorized tracking client', () => {
+  it('reports maintenance to the native host without granting tracker authorization', async () => {
+    try {
+      maintenanceState.set('unknown');
+      const api = new AuthorizedTrackingApi('front', 'https://api.example.test', async () =>
+        new Response(JSON.stringify({ maintenance: true }), { status: 503 }));
+      await expect(api.authorized(permit)).rejects.toThrow();
+      expect(get(maintenanceState)).toBe('active');
+      const headerOnly = new AuthorizedTrackingApi('front', 'https://api.example.test', async () =>
+        new Response(null, { status: 503, headers: {
+          'X-SymSvel-Maintenance': 'true', 'X-SymSvel-Maintenance-Mode': 'technical'
+        } }));
+      await expect(headerOnly.authorized(permit)).rejects.toThrow();
+      expect(get(maintenanceState)).toBe('technical');
+      const unrelated = new AuthorizedTrackingApi('front', 'https://api.example.test', async () =>
+        new Response('{}', { status: 503 }));
+      await expect(unrelated.authorized(permit)).rejects.toThrow();
+      expect(get(maintenanceState)).toBe('technical');
+    } finally { maintenanceState.set('unknown'); }
+  });
   it('never calls the API without a current permit', async () => {
     const fetcher = vi.fn<typeof fetch>(async () => reply(data));
     const api = new AuthorizedTrackingApi('front', 'https://api.example.test', fetcher);
