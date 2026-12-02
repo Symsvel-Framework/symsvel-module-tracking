@@ -51,6 +51,10 @@ jobs:
           cp bo/tests/presentation.test.ts assembled-bo/src/lib/modules/tracking/presentation.test.ts
           mkdir -p assembled-bo/src/lib/modules/settings/routes/settings assembled-bo/src/routes/settings
           cp settings/bo/src/lib/modules/settings/*.ts assembled-bo/src/lib/modules/settings/
+          # Match Settings' own QA: module dictionaries and test-only metadata.
+          mkdir -p assembled-bo/src/lib/translations/settings assembled-bo/src/lib/translations/qa-settings
+          cp settings/bo/src/lib/translations/*.ts assembled-bo/src/lib/translations/settings/
+          cp settings/bo/tests/fixtures/metadata-translations/*.ts assembled-bo/src/lib/translations/qa-settings/
           cp settings/bo/src/routes/settings/+page.svelte assembled-bo/src/lib/modules/settings/routes/settings/+page.svelte
           cat > assembled-bo/src/routes/settings/+page.svelte <<'ROUTE'
           <script lang="ts">
