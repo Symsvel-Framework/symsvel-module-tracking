@@ -33,7 +33,22 @@
     },
     "extra": {
         "symsvel-module": {
-            "manifest": "module.json"
+            "manifest": "module.json",
+            "catalogue": {
+                "schema": 1,
+                "name": {
+                    "en": "Tracking",
+                    "fr": "Suivi d’audience"
+                },
+                "description": {
+                    "en": "Consent-based analytics and marketing trackers.",
+                    "fr": "Mesure d’audience et suivi marketing soumis au consentement."
+                },
+                "requiresAny": [
+                    "app",
+                    "front"
+                ]
+            }
         },
         "branch-alias": {
             "dev-main": "1.0.x-dev",

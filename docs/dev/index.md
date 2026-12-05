@@ -133,3 +133,10 @@ EN: `bo-integration` also assembles native Settings dictionaries and the FR/EN `
 FR : les références temporaires de qualification ont été retirées après intégration coordonnée. Les jobs App et Front suivent à nouveau dev, sans changement du transport.
 
 EN: temporary qualification refs have been removed following coordinated integration. App and Front jobs again track dev without transport changes.
+
+
+## Découverte CLI / CLI discovery
+
+FR : les métadonnées `extra.symsvel-module.catalogue` déclarent le nom et la description FR/EN et requièrent App ou Front. Satis publie ces données pour la sélection facultative de create-project. Aucun changement de dépendances ou d'activation métier.
+
+EN: `extra.symsvel-module.catalogue` declares EN/FR name and description and requires App or Front. Satis publishes this data for optional create-project selection. No dependency or feature activation changes.
