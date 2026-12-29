@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterTrackers, trackerInput, trackerPreset, type BoTracker } from './presentation';
+import { filterTrackers, trackerInput, trackerPreset, trackingCopy, type BoTracker } from './presentation';
 
 const row: BoTracker = {
   id: 'tracker-a', provider: 'google-analytics', identifier: 'G-ABC123',
@@ -37,5 +37,14 @@ describe('tracking BO catalogue', () => {
     expect(filterTrackers(rows, '', 'name', false, 'fr').map(r => r.id)).toEqual(['tracker-b', 'tracker-a']);
     expect(filterTrackers(rows, 'mesure', 'name', false, 'fr')).toEqual([row]);
     expect(rows[0].id).toBe('tracker-a');
+  });
+});
+
+describe('Tracking BO copy', () => {
+  it('keeps the FR and EN keys aligned with English fallback', () => {
+    const fr = trackingCopy('fr');
+    const en = trackingCopy('en');
+    expect(Object.keys(fr).sort()).toEqual(Object.keys(en).sort());
+    expect(trackingCopy('zz')).toEqual(en);
   });
 });

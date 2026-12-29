@@ -25,10 +25,16 @@ for (const mode of ['manage', 'read', 'denied'] as const) {
     await expect(page.locator('details.module-group[open]')).toHaveCount(0);
     await tracker.locator('summary').click();
     await expect(tracker.getByText('Audience QA')).toBeVisible();
+    const embeddedPanel = tracker.locator('.tracking-page.embedded .bo-panel');
+    await expect(embeddedPanel).toHaveCSS('border-radius', '0px');
+    await expect(embeddedPanel).toHaveCSS('padding-top', '0px');
     await expect(tracker.getByRole('button', { name: /Ajouter un traceur|Add tracker/ })).toHaveCount(mode === 'manage' ? 1 : 0);
     if (mode === 'manage') {
       await tracker.getByRole('button', { name: /Ajouter un traceur|Add tracker/ }).click();
       await expect(page.getByRole('dialog')).toBeVisible();
+      const description = page.locator('#tracker-description');
+      await expect(description).toHaveCSS('border-radius', '4px');
+      await expect(description).toHaveCSS('min-height', '44px');
     }
   });
 }

@@ -140,3 +140,9 @@ EN: temporary qualification refs have been removed following coordinated integra
 FR : les métadonnées `extra.symsvel-module.catalogue` déclarent le nom et la description FR/EN et requièrent App ou Front. Satis publie ces données pour la sélection facultative de create-project. Aucun changement de dépendances ou d'activation métier.
 
 EN: `extra.symsvel-module.catalogue` declares EN/FR name and description and requires App or Front. Satis publishes this data for optional create-project selection. No dependency or feature activation changes.
+
+## Design System BO (2026-12-29)
+
+FR : Le panneau de paramétrage réutilise les classes natives ; en mode intégré à Settings, le panneau reste sans cadre ni padding. Les champs et focus suivent les jetons du BO. Aucun traceur n'est exécuté dans le BO, et aucun changement de consentement ni d'API. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
+
+EN: The settings panel reuses native classes; when embedded in Settings it remains borderless without padding. Form fields and focus follow BO tokens. No tracker runs in BO, and consent and API behavior are unchanged. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.

@@ -136,10 +136,10 @@
 </script>
 
 <svelte:head>{#if !embedded}<title>{t.title} | {$brandName} BO</title>{/if}</svelte:head>
-<div class="tracking-page" class:embedded>
-  <header class="page-heading">
+<div class="tracking-page bo-stack bo-u-gap-5" class:embedded>
+  <header class="page-heading bo-cluster bo-u-between">
     <div>{#if !embedded}<h1>{t.title}</h1>{/if}<p>{t.intro}</p></div>
-    <div class="actions">
+    <div class="actions bo-cluster">
       <Button variant="secondary" onclick={load} disabled={loading || saving}>{t.refresh}</Button>
       {#if canManage}<Button onclick={() => open()} disabled={loading || saving || Object.keys(providers).length === 0}>{t.create}</Button>{/if}
     </div>
@@ -147,7 +147,7 @@
   <Alert kind="info">{t.unavailable}</Alert>
   {#if error}<Alert kind="error">{error}</Alert>{/if}
   {#if notice}<Alert kind="success">{notice}</Alert>{/if}
-  <section class="panel">
+  <section class="panel bo-panel">
     <DataTable rows={visible} {columns} {actions} {loading} rowKey="id" emptyMessage={t.empty}
       filters={[{ key: 'search', label: t.search, type: 'search', placeholder: t.searchHint }]}
       filterValues={{ search }}
@@ -160,7 +160,7 @@
   </section>
   <Modal open={showForm} title={editing ? t.edit : t.create} onClose={() => showForm = false}>
     {#if formError}<Alert kind="error">{formError}</Alert>{/if}
-    <form class="tracker-form" onsubmit={save}>
+    <form class="tracker-form bo-stack" onsubmit={save}>
       <span class="field-label">{t.provider}</span>
       <Dropdown value={draft.provider} label={t.provider} disabled={saving}
         options={Object.entries(providers).map(([value, label]) => ({ value, label }))}
@@ -177,7 +177,7 @@
         <label><input type="checkbox" value="front" bind:group={draft.scopes} /> Front</label>
       </fieldset>
       <small>{editing ? t.revisionInfo : t.creationInfo}</small>
-      <div class="actions">
+      <div class="actions bo-cluster">
         <Button variant="secondary" onclick={() => showForm = false} disabled={saving}>{t.cancel}</Button>
         <Button type="submit" variant="success" loading={saving} disabled={!draft.provider || !draft.scopes.length}>{t.save}</Button>
       </div>
@@ -186,18 +186,15 @@
 </div>
 
 <style>
-  .tracking-page { max-width: 1200px; margin: auto; display: grid; gap: 20px; color: var(--bo-text); }
-  .tracking-page.embedded { max-width: none; padding: 16px 0; gap: 12px; }
+  .tracking-page { max-width: 1200px; margin: auto; color: var(--bo-text); }
+  .tracking-page.embedded { max-width: none; padding: var(--bo-space-4) 0; gap: var(--bo-space-3); }
   .embedded .panel { padding: 0; border: 0; border-radius: 0; }
-  .page-heading, .actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
   .page-heading h1 { margin: 0; }
   .page-heading p, small { color: var(--bo-muted); }
-  .panel { padding: 24px; background: var(--bo-surface); border: 1px solid var(--bo-border); border-radius: 14px; min-width: 0; }
-  .tracker-form { display: grid; gap: 12px; }
-  .field-label, legend { font-weight: 650; }
-  textarea { width: 100%; padding: 11px; border: 1px solid var(--bo-border); border-radius: 8px; font: inherit; background: var(--bo-input); color: var(--bo-text); }
-  textarea:focus-visible { outline: 2px solid var(--bo-focus); outline-offset: 2px; }
-  fieldset { border: 1px solid var(--bo-border); border-radius: 10px; display: flex; flex-wrap: wrap; gap: 18px; }
+  .field-label, legend { font-weight: var(--bo-font-weight-action); }
+  textarea { width: 100%; box-sizing: border-box; padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); }
+  textarea:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
+  fieldset { border: 1px solid var(--bo-border); border-radius: var(--bo-radius-surface); display: flex; flex-wrap: wrap; gap: var(--bo-space-4); }
   fieldset input { accent-color: var(--bo-primary); }
   .tracker-form .actions { justify-content: flex-end; }
 </style>
