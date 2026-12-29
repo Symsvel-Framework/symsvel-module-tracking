@@ -146,3 +146,9 @@ EN: `extra.symsvel-module.catalogue` declares EN/FR name and description and req
 FR : Le panneau de paramétrage réutilise les classes natives ; en mode intégré à Settings, le panneau reste sans cadre ni padding. Les champs et focus suivent les jetons du BO. Aucun traceur n'est exécuté dans le BO, et aucun changement de consentement ni d'API. Utiliser le BO natif mis à jour avant la synchronisation du module (`symsvel update bo`, puis `symsvel update`). CT visuel clair/sombre et responsive requis.
 
 EN: The settings panel reuses native classes; when embedded in Settings it remains borderless without padding. Form fields and focus follow BO tokens. No tracker runs in BO, and consent and API behavior are unchanged. Update the native BO before synchronizing the module (`symsvel update bo`, then `symsvel update`). Light/dark and responsive visual crash tests are required.
+
+## Design System BO — formulaires / forms (29/12/2026)
+
+FR : Le formulaire du catalogue utilise `bo-form`, `bo-label`, `bo-control`, `bo-fieldset` et `bo-field-hint` ; les cases App/Front et les composants InputField natifs sont conservés. Les styles génériques sont fournis par le BO `dev`. API, validation métier et traductions FR/EN inchangées.
+
+EN: The catalogue form uses `bo-form`, `bo-label`, `bo-control`, `bo-fieldset` and `bo-field-hint`; native InputField components and App/Front checkboxes are retained. The generic styles are supplied by the BO `dev` host. APIs, business validation and FR/EN dictionaries are unchanged.

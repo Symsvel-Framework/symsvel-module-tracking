@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { filterTrackers, trackerInput, trackerPreset, trackingCopy, type BoTracker } from './presentation';
 
@@ -46,5 +47,16 @@ describe('Tracking BO copy', () => {
     const en = trackingCopy('en');
     expect(Object.keys(fr).sort()).toEqual(Object.keys(en).sort());
     expect(trackingCopy('zz')).toEqual(en);
+  });
+});
+
+describe('Tracking BO form design system', () => {
+  it('uses shared form and native scope controls without duplicating text field rules', () => {
+    const source = readFileSync(new URL('./routes/tracking/+page.svelte', import.meta.url), 'utf8');
+    expect(source).toContain('bo-form');
+    expect(source).toContain('bo-fieldset');
+    expect(source).toMatch(/<textarea\s+class="bo-control"/);
+    expect(source).toMatch(/<input\s+type="checkbox"/);
+    expect(source.split('<style>')[1]).not.toContain('var(--bo-control-height)');
   });
 });
