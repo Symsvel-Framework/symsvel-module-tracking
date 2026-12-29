@@ -160,23 +160,23 @@
   </section>
   <Modal open={showForm} title={editing ? t.edit : t.create} onClose={() => showForm = false}>
     {#if formError}<Alert kind="error">{formError}</Alert>{/if}
-    <form class="tracker-form bo-stack" onsubmit={save}>
-      <span class="field-label">{t.provider}</span>
+    <form class="tracker-form bo-form" onsubmit={save}>
+      <span class="bo-label">{t.provider}</span>
       <Dropdown value={draft.provider} label={t.provider} disabled={saving}
         options={Object.entries(providers).map(([value, label]) => ({ value, label }))}
         onChange={value => { if (value !== draft.provider) draft = trackerPreset(value, locale, draft.scopes); }} />
       <InputField id="tracker-identifier" label={t.identifier} bind:value={draft.identifier} maxlength={255} required disabled={saving} />
       <InputField id="tracker-name" label={t.name} bind:value={draft.name} maxlength={150} required disabled={saving} />
       <InputField id="tracker-purpose" label={t.purpose} bind:value={draft.purpose} maxlength={150} required disabled={saving} />
-      <label class="field-label" for="tracker-description">{t.description}</label>
-      <textarea id="tracker-description" bind:value={draft.description} maxlength="10000" required disabled={saving} rows="4"></textarea>
+      <label class="bo-label" for="tracker-description">{t.description}</label>
+      <textarea class="bo-control" id="tracker-description" bind:value={draft.description} maxlength="10000" required disabled={saving} rows="4"></textarea>
       <InputField id="tracker-privacy" label={t.privacy} type="url" bind:value={draft.privacy_url} maxlength={2048} required disabled={saving} />
-      <fieldset disabled={saving}>
+      <fieldset class="bo-fieldset bo-cluster bo-u-gap-4" disabled={saving}>
         <legend>{t.scopes}</legend>
         <label><input type="checkbox" value="app" bind:group={draft.scopes} /> App</label>
         <label><input type="checkbox" value="front" bind:group={draft.scopes} /> Front</label>
       </fieldset>
-      <small>{editing ? t.revisionInfo : t.creationInfo}</small>
+      <small class="bo-field-hint">{editing ? t.revisionInfo : t.creationInfo}</small>
       <div class="actions bo-cluster">
         <Button variant="secondary" onclick={() => showForm = false} disabled={saving}>{t.cancel}</Button>
         <Button type="submit" variant="success" loading={saving} disabled={!draft.provider || !draft.scopes.length}>{t.save}</Button>
@@ -191,10 +191,7 @@
   .embedded .panel { padding: 0; border: 0; border-radius: 0; }
   .page-heading h1 { margin: 0; }
   .page-heading p, small { color: var(--bo-muted); }
-  .field-label, legend { font-weight: var(--bo-font-weight-action); }
-  textarea { width: 100%; box-sizing: border-box; padding: var(--bo-space-3); border: 1px solid var(--bo-border); border-radius: var(--bo-radius-control); font: inherit; background: var(--bo-input); color: var(--bo-text); min-width: 0; min-height: var(--bo-control-height); }
-  textarea:focus-visible { outline: var(--bo-focus-width) solid var(--bo-focus); outline-offset: var(--bo-focus-offset); }
-  fieldset { border: 1px solid var(--bo-border); border-radius: var(--bo-radius-surface); display: flex; flex-wrap: wrap; gap: var(--bo-space-4); }
+  legend { font-weight: var(--bo-font-weight-action); }
   fieldset input { accent-color: var(--bo-primary); }
   .tracker-form .actions { justify-content: flex-end; }
 </style>
